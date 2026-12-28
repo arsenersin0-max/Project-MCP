@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Earth Prize | Biochar Water Filter</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 30px 16px;
+    background: #101c1a;
+    color: #edf5ef;
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    max-width: 1050px;
+    margin: auto;
+}
+
+header {
+    margin-bottom: 28px;
+}
+
+.eyebrow {
+    color: #82c6a0;
+    letter-spacing: 2px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+h1 {
+    font-size: clamp(25px, 5vw, 38px);
+    margin: 10px 0;
+}
+
+.subtitle {
+    color: #aabbb2;
+    line-height: 1.6;
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 18px;
+}
+
+.panel {
+    background: #1b2b27;
+    border: 1px solid #344941;
+    border-radius: 16px;
+    padding: 22px;
+}
+
+.panel h2 {
+    font-size: 17px;
+    margin-top: 0;
+}
+
+.filter-area {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 440px;
+    position: relative;
+}
+
+.bottle {
+    width: 220px;
+    height: 385px;
+    position: relative;
+    margin-top: 35px;
+    border: 4px solid #9bb9a8;
+    border-radius: 15px 15px 28px 28px;
+    background: rgba(255,255,255,0.035);
+    overflow: visible;
+}
+
+.neck {
+    position: absolute;
+    width: 92px;
+    height: 45px;
+    top: -48px;
+    left: 60px;
+    border: 4px solid #9bb9a8;
+    border-bottom: 0;
+    border-radius: 10px 10px 0 0;
+}
+
+.layer {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    cursor: pointer;
+    border-bottom: 2px solid rgba(255,255,255,0.15);
+    transition: filter .2s, outline .2s;
+}
+
+.layer:hover,
+.layer.selected {
+    filter: brightness(1.35);
+    outline: 3px solid #a5e7ba;
+    z-index: 3;
+}
+
+.top-cloth {
+    top: 0;
+    height: 32px;
+    background: repeating-linear-gradient(
+        45deg, #b9c5b6, #b9c5b6 4px,
+        #849b8c 4px, #849b8c 8px
+    );
+}
+
+.biochar {
+    top: 32px;
+    height: 145px;
+    background:
+        radial-gradient(circle, #65786a 2px, transparent 3px),
+        #303b35;
+    background-size: 13px 13px;
+}
+
+.sand {
+    top: 177px;
+    height: 115px;
+    background:
+        radial-gradient(circle, #d8c48e 2px, transparent 3px),
+        #a88e5e;
+    background-size: 12px 12px;
+}
+
+.bottom-cloth {
+    top: 292px;
+    height: 30px;
+    background: repeating-linear-gradient(
+        45deg, #b9c5b6, #b9c5b6 4px,
+        #849b8c 4px, #849b8c 8px
+    );
+}
+
+.water {
+    position: absolute;
+    top: -65px;
+    left: 45%;
+    width: 10px;
+    height: 65px;
+    background: #62c8e8;
+    border-radius: 10px;
+    opacity: .8;
+}
+
+.flowing {
+    animation: flow 1.2s linear infinite;
+}
+
+@keyframes flow {
+    from { transform: translateY(-15px); opacity: .2; }
+    to { transform: translateY(80px); opacity: 1; }
+}
+
+.outlet {
+    position: absolute;
+    bottom: -48px;
+    left: 80px;
+    width: 55px;
+    height: 45px;
+    border: 4px solid #9bb9a8;
+    border-top: none;
+    border-radius: 0 0 15px 15px;
+}
+
+.water-output {
+    position: absolute;
+    bottom: -80px;
+    left: 101px;
+    width: 10px;
+    height: 35px;
+    background: #62c8e8;
+    border-radius: 10px;
+    opacity: 0;
+}
+
+.water-output.active {
+    opacity: 1;
+    animation: output 1s infinite;
+}
+
+@keyframes output {
+    0% { transform: translateY(-5px); opacity: .2; }
+    100% { transform: translateY(15px); opacity: 1; }
+}
+
+.layer-label {
+    position: absolute;
+    left: 240px;
+    width: 150px;
+    font-size: 12px;
+    color: #c5d5ca;
+}
+
+.label-1 { top: 10px; }
+.label-2 { top: 85px; }
+.label-3 { top: 215px; }
+.label-4 { top: 300px; }
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+button {
+    background: #7ac69a;
+    border: 0;
+    border-radius: 8px;
+    padding: 12px 17px;
+    color: #102019;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button.secondary {
+    background: #344941;
+    color: white;
+}
+
+button:hover {
+    filter: brightness(1.12);
+}
+
+.details {
+    min-height: 245px;
+    margin-top: 15px;
+    padding: 18px;
+    background: #243831;
+    border-radius: 12px;
+}
+
+.details h3 {
+    color: #8cdaa9;
+    margin-top: 0;
+}
+
+.details p {
+    color: #c3d2c8;
+    line-height: 1.65;
+    font-size: 14px;
+}
+
+.status {
+    color: #8cdaa9;
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+.warning {
+    margin-top: 18px;
+    padding: 17px;
+    background: #382f20;
+    border: 1px solid #8c7041;
+    border-radius: 12px;
+    color: #e7d5aa;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+footer {
+    color: #82988c;
+    font-size: 11px;
+    margin-top: 25px;
+    text-align: center;
+}
+
+@media(max-width: 720px) {
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .filter-area {
+        transform: scale(.88);
+        transform-origin: center;
+        margin: -10px -25px;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+    <div class="eyebrow">EARTH PRIZE 2027 · RESEARCH PROJECT</div>
+    <h1>Biochar Water Filtration System</h1>
+    <p class="subtitle">
+        An experimental point-of-use filtration concept
+        utilizing agricultural-waste-derived biochar.
+        Explore the prototype and its individual components.
+    </p>
+</header>
+
+<div class="dashboard">
+
+<section class="panel">
+    <h2>01 / Interactive filter model</h2>
+
+    <div class="filter-area">
+
+        <div class="bottle">
+
+            <div class="neck"></div>
+            <div class="water" id="water"></div>
+
+            <div class="layer top-cloth"
+                 onclick="selectLayer(0)"></div>
+
+            <div class="layer biochar"
+                 onclick="selectLayer(1)"></div>
+
+            <div class="layer sand"
+                 onclick="selectLayer(2)"></div>
+
+            <div class="layer bottom-cloth"
+                 onclick="selectLayer(3)"></div>
+
+            <div class="outlet"></div>
+            <div class="water-output" id="output"></div>
+
+            <div class="layer-label label-1">01 · Top fabric</div>
+            <div class="layer-label label-2">02 · Biochar</div>
+            <div class="layer-label label-3">03 · Sand</div>
+            <div class="layer-label label-4">04 · Bottom fabric</div>
+
+        </div>
+    </div>
+
+    <div class="controls">
+        <button onclick="toggleFlow()" id="flowButton">
+            Start water flow
+        </button>
+        <button class="secondary" onclick="resetModel()">
+            Reset model
+        </button>
+    </div>
+
+    <div class="status" id="status">
+        SYSTEM STATUS: STANDBY
+    </div>
+</section>
+
+<section class="panel">
+    <h2>02 / Component information</h2>
+
+    <p style="color:#aabbb2;font-size:13px">
+        Select any filtration layer to explore its function.
+    </p>
+
+    <div class="details">
+        <h3 id="layerTitle">The filtration system</h3>
+
+        <p id="layerDescription">
+            Water enters from the top and passes through
+            four filtration layers. Select a layer on the
+            diagram to learn about its intended function.
+        </p>
+
+        <p id="layerPurpose">
+            The objective is to investigate the potential
+            of agricultural biochar as a filtration material.
+        </p>
+    </div>
+
+    <div class="warning">
+        <strong>Scientific limitation</strong><br>
+        This prototype does not establish the removal
+        of microplastics, pharmaceutical residues or PFAS.
+        Such claims require contaminant-specific laboratory
+        analysis. Visual clarity, pH and TDS measurements
+        cannot independently demonstrate their removal.
+    </div>
+</section>
+
+</div>
+
+<footer>
+    EARTH PRIZE 2027 · BIOCHAR FILTRATION RESEARCH
+    <br>Conceptual model — not a certified drinking-water device.
+</footer>
+
+</div>
+
+<script>
+const layers = [
+    {
+        title: "01 — Top fabric layer",
+        description:
+            "The upper fabric layer acts as a preliminary physical barrier. It is intended to retain larger debris and help prevent loose material from entering the filtration media.",
+        purpose:
+            "Research focus: physical particle retention and structural stability."
+    },
+    {
+        title: "02 — Agricultural biochar",
+        description:
+            "Biochar is a carbon-rich porous material produced from biomass. Its surface properties and pore structure may allow it to adsorb certain dissolved contaminants.",
+        purpose:
+            "Research focus: adsorption capacity, feedstock differences and material performance."
+    },
+    {
+        title: "03 — Sand layer",
+        description:
+            "The sand layer provides physical filtration and may reduce suspended particles and turbidity as water passes through it.",
+        purpose:
+            "Research focus: turbidity reduction and filtration flow rate."
+    },
+    {
+        title: "04 — Bottom fabric layer",
+        description:
+            "The bottom fabric layer helps retain sand and other filtration media inside the container.",
+        purpose:
+            "Research focus: preventing media loss and maintaining the filter structure."
+    }
+];
+
+let running = false;
+
+function selectLayer(index) {
+    document.querySelectorAll(".layer").forEach(
+        el => el.classList.remove("selected")
+    );
+
+    document.querySelectorAll(".layer")[index]
+        .classList.add("selected");
+
+    document.getElementById("layerTitle").textContent =
+        layers[index].title;
+
+    document.getElementById("layerDescription").textContent =
+        layers[index].description;
+
+    document.getElementById("layerPurpose").textContent =
+        layers[index].purpose;
+}
+
+function toggleFlow() {
+    running = !running;
+
+    document.getElementById("water")
+        .classList.toggle("flowing", running);
+
+    document.getElementById("output")
+        .classList.toggle("active", running);
+
+    document.getElementById("flowButton").textContent =
+        running ? "Pause water flow" : "Start water flow";
+
+    document.getElementById("status").textContent =
+        running
+        ? "SYSTEM STATUS: SIMULATED FLOW ACTIVE"
+        : "SYSTEM STATUS: PAUSED";
+}
+
+function resetModel() {
+    running = false;
+
+    document.getElementById("water")
+        .classList.remove("flowing");
+
+    document.getElementById("output")
+        .classList.remove("active");
+
+    document.getElementById("flowButton").textContent =
+        "Start water flow";
+
+    document.getElementById("status").textContent =
+        "SYSTEM STATUS: STANDBY";
+
+    document.querySelectorAll(".layer").forEach(
+        el => el.classList.remove("selected")
+    );
+
+    document.getElementById("layerTitle").textContent =
+        "The filtration system";
+
+    document.getElementById("layerDescription").textContent =
+        "Water enters from the top and passes through four filtration layers. Select a layer on the diagram to learn about its intended function.";
+
+    document.getElementById("layerPurpose").textContent =
+        "The objective is to investigate the potential of agricultural biochar as a filtration material.";
+}
+</script>
+</body>
+</html>
